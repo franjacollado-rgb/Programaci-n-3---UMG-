@@ -1,0 +1,119 @@
+using System;
+
+// Clase Producto con atributos privados y métodos públicos
+public class Producto
+{
+    // Atributos privados
+    private string nombre;
+    private double precio;
+    private int cantidad;
+
+    // Constructor
+    public Producto(string nombre, double precio, int cantidad)
+    {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.cantidad = cantidad;
+    }
+
+    // Métodos públicos (getters y setters)
+    public string GetNombre()
+    {
+        return nombre;
+    }
+
+    public void SetNombre(string nombre)
+    {
+        this.nombre = nombre;
+    }
+
+    public double GetPrecio()
+    {
+        return precio;
+    }
+
+    public void SetPrecio(double precio)
+    {
+        this.precio = precio;
+    }
+
+    public int GetCantidad()
+    {
+        return cantidad;
+    }
+
+    public void SetCantidad(int cantidad)
+    {
+        this.cantidad = cantidad;
+    }
+
+    // Método adicional para mostrar información del producto
+    public void MostrarInfo()
+    {
+        Console.WriteLine($"Producto: {nombre}, Precio: {precio}, Cantidad: {cantidad}");
+    }
+}
+
+// Clase abstracta Persona con método abstracto Comprar
+public abstract class Persona
+{
+    // Método abstracto que debe ser implementado por las clases derivadas
+    public abstract void Comprar(Producto producto);
+}
+
+// Clase Cliente que hereda de Persona e implementa polimorfismo en Comprar
+public class Cliente : Persona
+{
+    public override void Comprar(Producto producto)
+    {
+        Console.WriteLine("El cliente está comprando el producto:");
+        producto.MostrarInfo();
+        // Lógica específica para cliente: simula una compra normal
+        if (producto.GetCantidad() > 0)
+        {
+            producto.SetCantidad(producto.GetCantidad() - 1);
+            Console.WriteLine("Compra realizada exitosamente. Cantidad restante: " + producto.GetCantidad());
+        }
+        else
+        {
+            Console.WriteLine("Producto agotado.");
+        }
+    }
+}
+
+// Clase Empleado que hereda de Persona e implementa polimorfismo en Comprar
+public class Empleado : Persona
+{
+    public override void Comprar(Producto producto)
+    {
+        Console.WriteLine("El empleado está comprando el producto con descuento:");
+        producto.MostrarInfo();
+        // Lógica específica para empleado: simula una compra con descuento (ej. 10% off)
+        double precioConDescuento = producto.GetPrecio() * 0.9;
+        Console.WriteLine($"Precio con descuento: {precioConDescuento}");
+        if (producto.GetCantidad() > 0)
+        {
+            producto.SetCantidad(producto.GetCantidad() - 1);
+            Console.WriteLine("Compra realizada exitosamente con descuento. Cantidad restante: " + producto.GetCantidad());
+        }
+        else
+        {
+            Console.WriteLine("Producto agotado.");
+        }
+    }
+}
+
+// Ejemplo de uso (puedes agregar esto en un método Main para probar)
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Producto prod = new Producto("Laptop", 1000.0, 5);
+        
+        Persona cliente = new Cliente();
+        cliente.Comprar(prod);
+        
+        Persona empleado = new Empleado();
+        empleado.Comprar(prod);
+    }
+}
